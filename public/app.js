@@ -210,6 +210,20 @@ function showTicketInTracker(ticketId, data) {
  if (elemDesc) elemDesc.innerText = `"${data.description}"`;
  if (elemSearch) elemSearch.value = data.id;
 
+ const elemSla = document.getElementById('trackerSlaText');
+ if (elemSla) {
+  if (data.priority === 'Urgent') {
+   elemSla.className = 'text-xs text-rose-600 font-bold mt-0.5';
+   elemSla.innerText = 'SLA: Urgent (Within 2-4 Hours)';
+  } else if (data.priority === 'Low') {
+   elemSla.className = 'text-xs text-slate-500 font-semibold mt-0.5';
+   elemSla.innerText = 'SLA: Standard (3-5 Business Days)';
+  } else {
+   elemSla.className = 'text-xs text-emerald-600 font-semibold mt-0.5';
+   elemSla.innerText = 'SLA: Normal (Within 24-48 Hours)';
+  }
+ }
+
  if (elemBadge) {
   if (data.status === 'Submitted') {
    elemBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300';
@@ -387,11 +401,17 @@ async function loadStats() {
   const res = await fetch('/api/complaints/stats/summary');
   const json = await res.json();
   if (json.success) {
-   document.getElementById('statTotal').innerText = json.data.total;
-   document.getElementById('statSubmitted').innerText = json.data.submitted;
-   document.getElementById('statInProgress').innerText = json.data.inProgress;
-   document.getElementById('statResolved').innerText = json.data.resolved;
-   document.getElementById('navCount').innerText = json.data.total;
+   const elTotal = document.getElementById('statTotal');
+   const elSubmitted = document.getElementById('statSubmitted');
+   const elInProgress = document.getElementById('statInProgress');
+   const elResolved = document.getElementById('statResolved');
+   const elNavCount = document.getElementById('navCount');
+
+   if (elTotal) elTotal.innerText = json.data.total;
+   if (elSubmitted) elSubmitted.innerText = json.data.submitted;
+   if (elInProgress) elInProgress.innerText = json.data.inProgress;
+   if (elResolved) elResolved.innerText = json.data.resolved;
+   if (elNavCount) elNavCount.innerText = json.data.total;
   }
  } catch (err) {
   console.error('Error fetching stats:', err);
@@ -457,7 +477,7 @@ function renderTable(complaints) {
    year: 'numeric'
   });
 
-  let techDisplay = '<span class="inline-flex items-center text-xs text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md font-medium">️ Unassigned</span>';
+  let techDisplay = '<span class="inline-flex items-center text-xs text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md font-medium">Unassigned</span>';
   if (c.assignedTechnician && c.assignedTechnician !== 'Unassigned') {
    techDisplay = `<span class="inline-flex items-center text-xs text-blue-800 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md font-medium">${c.assignedTechnician}</span>`;
   }
