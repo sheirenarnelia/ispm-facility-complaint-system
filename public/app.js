@@ -567,6 +567,26 @@ async function submitComplaint(e) {
  const form = document.getElementById('complaintForm');
  const btn = document.getElementById('btnSubmit');
 
+ const contactVal = (document.getElementById('reporterEmail')?.value || '').trim();
+ if (contactVal) {
+  // If contact contains '@', validate standard email format (user@domain.ext)
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  // If contact contains digits, validate valid phone/whatsapp format (min 8 digits)
+  const phoneRegex = /^(\+?\d{8,16})$/;
+
+  if (contactVal.includes('@')) {
+   if (!emailRegex.test(contactVal)) {
+    showToast('Please enter a valid email address (e.g. name@domain.com).', 'error');
+    document.getElementById('reporterEmail')?.focus();
+    return;
+   }
+  } else if (!phoneRegex.test(contactVal.replace(/[-\s]/g, ''))) {
+   showToast('Please enter a valid email address or phone number (e.g. 08123456789).', 'error');
+   document.getElementById('reporterEmail')?.focus();
+   return;
+  }
+ }
+
  btn.disabled = true;
  btn.innerHTML = `<span class="animate-spin mr-2">&#9696;</span> Submitting...`;
 

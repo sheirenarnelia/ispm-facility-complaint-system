@@ -74,6 +74,17 @@ exports.createComplaint = (req, res) => {
       });
     }
 
+    // Validate email format if provided and contains '@'
+    if (reporterEmail && reporterEmail.trim().includes('@')) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(reporterEmail.trim())) {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid email address format. Expected e.g. name@domain.com'
+        });
+      }
+    }
+
     // Photo URL (supports both local file uploads and Vercel memory buffer base64)
     let photoUrl = null;
     if (req.file) {
