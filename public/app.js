@@ -81,8 +81,11 @@ function handleStaffLogin(event) {
   return;
  }
 
- // Client-side role validation for staff portal demonstration
- if (email.toLowerCase().includes('staff') || email.toLowerCase().includes('admin') || pass === 'campus2026') {
+ // Role validation: must match staff credentials or staff email domain with correct password
+ const isStaffEmail = email.toLowerCase() === 'staff@campusfix.edu' || email.toLowerCase().endsWith('@campusfix.edu');
+ const isCorrectPassword = pass === 'campus2026';
+
+ if (isStaffEmail && isCorrectPassword) {
   isStaffAuthenticated = true;
   sessionStorage.setItem('campusfix_staff_auth', 'true');
   closeStaffAuthModal();
@@ -90,7 +93,7 @@ function handleStaffLogin(event) {
   showToast('Authenticated as Facilities Maintenance Officer.', 'success');
   switchView('list');
  } else {
-  showToast('Access denied: Unauthorized staff credentials.', 'error');
+  showToast('Access denied: Invalid staff email or password.', 'error');
  }
 }
 
