@@ -446,8 +446,8 @@ function renderTable(complaints) {
 
  emptyState.classList.add('hidden');
 
- // Update Sprint 2 Emergency Urgent Hazards Count
- const urgentItems = complaints.filter(c => c.priority === 'Urgent');
+ // Update Sprint 2 Emergency Urgent Hazards Count (only active unhandled tickets requiring dispatch)
+ const urgentItems = complaints.filter(c => c.priority === 'Urgent' && c.status === 'Submitted');
  const urgentCountElem = document.getElementById('urgentCount');
  if (urgentCountElem) {
   urgentCountElem.innerText = `${urgentItems.length} Active Tickets (${urgentItems.map(u => u.id).join(', ')})`;
@@ -711,7 +711,7 @@ function toggleUrgentFilter() {
  isUrgentFilterActive = !isUrgentFilterActive;
 
  if (isUrgentFilterActive) {
-  const urgentTickets = currentComplaints.filter(c => c.priority === 'Urgent');
+  const urgentTickets = currentComplaints.filter(c => c.priority === 'Urgent' && c.status === 'Submitted');
   renderTable(urgentTickets);
   if (btn) {
    btn.innerText = 'Show All Complaints';
